@@ -12,7 +12,13 @@ import SwiftData
 struct MovieDBApp: App {
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            HomeView(
+                viewModel: HomeViewModel(
+                    fetchGenresUseCase: DependencyContainer.shared.makeFetchGenresUseCase(),
+                    fetchMoviesUseCase: DependencyContainer.shared.makeFetchMoviesUseCase()
+                )
+            )
+                .preferredColorScheme(.dark)
                 .globalErrorToast()
         }
         .modelContainer(for: [CachedMovie.self])

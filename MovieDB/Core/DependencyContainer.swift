@@ -42,10 +42,9 @@ final class DependencyContainer {
         )
     }
     
-    func makeFetchMoviesUseCase(category: MovieCategory) -> FetchMoviesUseCase {
+    func makeFetchMoviesUseCase() -> FetchMoviesUseCase {
         FetchMoviesUseCase(
-            repository: movieRepository,
-            category: category
+            repository: movieRepository
         )
     }
     

@@ -9,7 +9,7 @@ import Foundation
 
 
 protocol FetchMoviesUseCaseProtocol {
-    func execute(page: Int) async throws -> [Movie]
+    func  execute(page: Int) async throws -> MoviesDBRoot<[Movie]>
 }
 
 

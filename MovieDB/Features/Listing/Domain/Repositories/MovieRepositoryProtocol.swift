@@ -9,6 +9,6 @@ import Foundation
 
 protocol MovieRepositoryProtocol {
     func fetchGenres() async throws -> [Genre]
-    func discoverMovies(page: Int) async throws -> [Movie]
+    func discoverMovies(page: Int) async throws -> MoviesDBRoot<[Movie]>
     func fetchMovieDetails(movieId: Int) async throws -> Movie
 }

@@ -9,14 +9,12 @@ import Foundation
 
 struct FetchMoviesUseCase: FetchMoviesUseCaseProtocol {
     private let repository: MovieRepositoryProtocol
-    private let category: MovieCategory
     
-    init(repository: MovieRepositoryProtocol, category: MovieCategory) {
+    init(repository: MovieRepositoryProtocol) {
         self.repository = repository
-        self.category = category
     }
     
-    func execute(page: Int) async throws -> [Movie] {
+    func execute(page: Int) async throws -> MoviesDBRoot<[Movie]> {
         return try await repository.discoverMovies(page: page)
     }
 }

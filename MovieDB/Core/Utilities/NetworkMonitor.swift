@@ -16,6 +16,7 @@ enum NetworkStatus {
 
 protocol NetworkMonitorContract {
     var status: NetworkStatus { get }
+    var isConnected: Bool { get }
 }
 
 final class NetworkMonitor: NetworkMonitorContract {
@@ -25,12 +26,13 @@ final class NetworkMonitor: NetworkMonitorContract {
     
     // Use @Published for SwiftUI reactivity
     @Published private(set) var status: NetworkStatus = .unknown
-    
+    @Published private(set) var isConnected: Bool = true
     private init() {
         monitor.pathUpdateHandler = { [weak self] path in
             DispatchQueue.main.async {
                 let newStatus: NetworkStatus = path.status == .satisfied ? .connected : .disconnected
                 self?.status = newStatus
+                self?.isConnected = newStatus == .connected
             }
         }
         monitor.start(queue: queue)

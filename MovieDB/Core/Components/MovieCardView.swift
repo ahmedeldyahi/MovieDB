@@ -11,53 +11,59 @@ struct MovieCardView: View {
     let movie: Movie
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            ZStack(alignment: .bottomLeading) {
-                movieImage
-                ratingBadge
-            }
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text(movie.title)
-                        .font(.headline)
-                        .foregroundColor(.primary)
-                    Spacer()
-                    Text(movie.formattedReleaseDate)
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                }
-               
-                Text(movie.overview ?? "")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                    .lineLimit(4)
-            }
-            .padding(.horizontal, 4)
+        VStack (spacing: 4){
+            movieImage
+            infoView
         }
-        .padding(.bottom, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 2)
+                .fill(Color.black.opacity(0.8))
+                .stroke(.black)
+                .shadow(color: .white, radius: 4, x: 0, y: 2)
+        )
     }
-    
     private var movieImage: some View  {
         CachedAsyncImage(
             url: URL(string: "\(Configuration.imageBaseURL)\(movie.posterPath ?? "")")
         ) {
-            ProgressView()
-                .frame(maxWidth: .infinity)
+            ZStack {
+                Color.black
+                ProgressView()
+            }
+            .frame(height: 220)
+            .frame(maxWidth: .infinity)
         } content: { image in
             image
                 .resizable()
                 .aspectRatio(contentMode: .fill)
+                .frame(height: 220)
                 .frame(maxWidth: .infinity)
                 .clipped()
         } failure: {
-            Image(systemName: "film.fill")
-                .resizable()
+            Image(systemName: "photo.artframe")
                 .aspectRatio(contentMode: .fill)
-                .foregroundColor(.secondary)
+                .frame(height: 220)
+                .frame(maxWidth: .infinity)
+                .clipped()
         }
-        .frame(maxHeight: 220)
-        .cornerRadius(8)
     }
+    
+    private var infoView: some View {
+        VStack (alignment: .leading){
+            Text(movie.title)
+                .font(.headline)
+                .fontWeight(.medium)
+                .lineLimit(1)
+            HStack {
+                Text(movie.releaseYear)
+                Spacer()
+                    .font(.subheadline)
+                ratingBadge
+            }
+        }
+        .padding(4)
+    }
+    
     private var ratingBadge: some View {
         Text("\(movie.voteAverage ?? 0, specifier: "%.1f")★")
             .font(.system(size: 14, weight: .bold))
@@ -65,4 +71,8 @@ struct MovieCardView: View {
             .background(.ultraThinMaterial)
             .cornerRadius(4)
     }
+}
+
+#Preview {
+    MovieCardView(movie: Movie.mock)
 }

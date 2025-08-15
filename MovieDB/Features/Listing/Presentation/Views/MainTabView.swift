@@ -15,7 +15,7 @@ struct MainTabView: View {
             ForEach(MovieCategory.allCases, id: \.self) { category in
                     let viewModel = MovieListViewModel(
                         category: category,
-                        fetchMoviesUseCase: DependencyContainer.shared.makeFetchMoviesUseCase(category: category)
+                        fetchMoviesUseCase: DependencyContainer.shared.makeFetchMoviesUseCase()
                     )
                     MovieListView(viewModel: viewModel)
                 .tabItem {
