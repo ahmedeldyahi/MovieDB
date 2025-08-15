@@ -131,7 +131,6 @@ struct HomeView: View {
                             }
                         
                     }
-                    .background(Color.black)
                     .cornerRadius(8)
                 }
             }

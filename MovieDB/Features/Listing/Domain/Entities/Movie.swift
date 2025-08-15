@@ -58,6 +58,37 @@ struct Movie: Decodable, Identifiable, Hashable {
         
         return outputFormatter.string(from: date)
     }
+
+    var releaseYear: String {
+        let inputFormatter = DateFormatter()
+        inputFormatter.dateFormat = "yyyy-MM-dd"
+        inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+        let outputFormatter = DateFormatter()
+        outputFormatter.dateFormat = "yyyy"
+        outputFormatter.locale = Locale(identifier: "en_US_POSIX")
+        if let date = inputFormatter.date(from: releaseDate) {
+            return outputFormatter.string(from: date)
+        } else {
+            return releaseDate // or "" if you prefer empty string on failure
+        }
+    }
+    
+    static let mock = Movie(
+        id: 1,
+        title: "The Great Adventure",
+        subtitle: "An Epic Journey",
+        originalTitle: "The Great Adventure Original",
+        overview: "A thrilling tale of courage and discovery as a group of friends embark on an unforgettable adventure across uncharted lands.",
+        voteAverage: 8.5,
+        posterPath: "/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+        backdropPath: "/backdropPathMock.jpg",
+        releaseDate: "2023-11-15",
+        genreIds: [12, 14, 28],
+        runtime: 142,
+        budget: 150000000,
+        revenue: 450000000,
+        status: "Released"
+    )
 }
 
 extension NumberFormatter {
