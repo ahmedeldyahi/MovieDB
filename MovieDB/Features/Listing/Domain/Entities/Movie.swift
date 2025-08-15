@@ -18,7 +18,7 @@ struct Movie: Decodable, Identifiable, Hashable {
     let backdropPath: String?
     let releaseDate: String
     
-    let genres: [Genre]?
+    let genreIds: [Int]?
     let runtime: Int?
     let budget: Int?
     let revenue: Int?
@@ -70,8 +70,8 @@ extension NumberFormatter {
 }
 
 struct Genre: Decodable,Identifiable, Hashable {
-    let id: Int?
-    let name: String?
+    let id: Int
+    let name: String
 }
 
 

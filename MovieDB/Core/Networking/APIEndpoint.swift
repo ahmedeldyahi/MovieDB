@@ -15,7 +15,7 @@ enum APIEndpoint: APIEndpointContract {
     var path: String {
         return switch self {
         case .genre: "/genre/movie/list"
-        case .discoverMovies(page: let page): "/discover/movie"
+        case .discoverMovies(page: _): "/discover/movie"
         case .movieDetail(let id):  "/movie/\(id)"
         }
     }

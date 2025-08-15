@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct MovieDBApp: App {
@@ -13,7 +14,7 @@ struct MovieDBApp: App {
         WindowGroup {
             MainTabView()
                 .globalErrorToast()
-//                .environmentObject(ErrorManager.shared)
         }
+        .modelContainer(for: [CachedMovie.self])
     }
 }

@@ -11,12 +11,12 @@ import CoreData
 
 
 final class CoreDataMovieCacheTests: XCTestCase {
-    private var movieCache: CoreDataMovieCache!
+    private var movieCache: SwiftDataMovieCache!
 
     override func setUp() {
         super.setUp()
         
-        movieCache = CoreDataMovieCache.createForTesting()
+        movieCache = SwiftDataMovieCache.createForTesting()
     }
 
     override func tearDown() {
@@ -78,11 +78,11 @@ final class CoreDataMovieCacheTests: XCTestCase {
 }
 
 
-extension CoreDataMovieCache {
-    static func createForTesting() -> CoreDataMovieCache {
+extension SwiftDataMovieCache {
+    static func createForTesting() -> SwiftDataMovieCache {
         let description = NSPersistentStoreDescription()
         description.type = NSInMemoryStoreType
 
-        return CoreDataMovieCache(persistentStoreDescription: description)
+        return SwiftDataMovieCache(persistentStoreDescription: description)
     }
 }
