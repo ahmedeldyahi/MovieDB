@@ -57,7 +57,7 @@ final class MovieRemoteDataSourceTests: XCTestCase {
         mockNetworkService.fetchResult = expectedMovies
 
         // When
-        let result = try await remoteDataSource.fetchMovies(category: .popular)
+        let result = try await remoteDataSource.discover(page: .popular)
 
         // Then
         XCTAssertEqual(result.results?.count, 1)
@@ -70,7 +70,7 @@ final class MovieRemoteDataSourceTests: XCTestCase {
         
         // When & Then
         await assertThrowsError(expectedError: .offline) {
-            try await remoteDataSource.fetchMovies(category: .popular)
+            try await remoteDataSource.discover(page: .popular)
         }
     }
     

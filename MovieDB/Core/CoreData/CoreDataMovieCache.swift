@@ -9,7 +9,7 @@ import Foundation
 import CoreData
 
 final class CoreDataMovieCache: MovieCacheProtocol {
-    
+
     // MARK: - Singleton
     static let shared = CoreDataMovieCache()
 
@@ -35,12 +35,11 @@ final class CoreDataMovieCache: MovieCacheProtocol {
     }
     
     // MARK: - Fetch Movies (Array)
-    func getMovies(category: MovieCategory, expirationInterval: TimeInterval) async throws -> [Movie]? {
+    func getMovies(expirationInterval: TimeInterval) async throws -> [Movie]? {
         try await context.perform {
             let request: NSFetchRequest<CachedMovie> = CachedMovie.fetchRequest()
             request.predicate = NSPredicate(
-                format: "category == %@ AND lastUpdatedDate >= %@",
-                category.rawValue,
+                format: "lastUpdatedDate >= %@",
                 Date().addingTimeInterval(-expirationInterval) as NSDate
             )
             
@@ -50,14 +49,14 @@ final class CoreDataMovieCache: MovieCacheProtocol {
     }
     
     // MARK: - Save Movies (Array)
-    func saveMovies(_ movies: [Movie], category: MovieCategory) async throws {
-        try await deleteMovies(for: category)
+    func saveMovies(_ movies: [Movie]) async throws {
+        try await deleteMovies()
 
         try await context.perform {
             // Insert new movies
             for movie in movies {
                 let cachedMovie = CachedMovie(context: self.context)
-                cachedMovie.update(with: movie, category: category)
+                cachedMovie.update(with: movie)
             }
 
             try self.context.save()
@@ -66,10 +65,9 @@ final class CoreDataMovieCache: MovieCacheProtocol {
 
 
     // MARK: - Delete Movies by Category
-    private func deleteMovies(for category: MovieCategory) async throws {
+    private func deleteMovies() async throws {
         try await context.perform {
             let fetchRequest: NSFetchRequest<CachedMovie> = CachedMovie.fetchRequest()
-            fetchRequest.predicate = NSPredicate(format: "category == %@", category.rawValue)
             
             let movies = try self.context.fetch(fetchRequest)
             
@@ -106,14 +104,13 @@ extension CachedMovie {
         return request
     }
     
-    func update(with movie: Movie, category: MovieCategory) {
+    func update(with movie: Movie) {
         self.id = Int64(movie.id)
         self.title = movie.title
         self.posterPath = movie.posterPath
         self.releaseDate = movie.releaseDate
         self.overview = movie.overview
         self.voteAverage = movie.voteAverage ?? 0
-        self.category = category.rawValue
         self.lastUpdatedDate = Date()
 
     }

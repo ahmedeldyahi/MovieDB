@@ -8,6 +8,6 @@
 import Foundation
 
 protocol MovieCacheProtocol {
-    func getMovies(category: MovieCategory, expirationInterval: TimeInterval) async throws -> [Movie]?
-    func saveMovies(_ movies: [Movie], category: MovieCategory) async throws
+    func getMovies(expirationInterval: TimeInterval) async throws -> [Movie]?
+    func saveMovies(_ movies: [Movie]) async throws
 }

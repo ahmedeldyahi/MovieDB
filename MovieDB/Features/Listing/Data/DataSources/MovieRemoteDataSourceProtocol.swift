@@ -8,6 +8,7 @@
 import Foundation
 
 protocol MovieRemoteDataSourceProtocol {
-    func fetchMovies(category: MovieCategory) async throws -> MoviesDBRoot<[Movie]>
+    func fetchGenres() async throws -> GenreResponse
+    func discoverMovies(page: Int) async throws -> MoviesDBRoot<[Movie]>
     func fetchMovieDetails(movieId: Int) async throws -> Movie
 }

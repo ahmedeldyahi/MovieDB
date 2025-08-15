@@ -15,11 +15,11 @@ final class MovieLocalDataSource: MovieLocalDataSourceProtocol {
         self.cache = cache
     }
     
-    func getMovies(category: MovieCategory) async throws -> [Movie]? {
-        try await cache.getMovies(category: category, expirationInterval: expirationInterval)
+    func getMovies() async throws -> [Movie]? {
+        try await cache.getMovies(expirationInterval: expirationInterval)
     }
     
-    func saveMovies(_ movies: [Movie], category: MovieCategory) async throws {
-        try await cache.saveMovies(movies, category: category)
+    func saveMovies(_ movies: [Movie]) async throws {
+        try await cache.saveMovies(movies)
     }
 }

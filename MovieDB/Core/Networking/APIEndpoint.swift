@@ -8,32 +8,47 @@
 import Foundation
 
 enum APIEndpoint: APIEndpointContract {
-    case movies(category: String)
+    case genre
+    case discoverMovies(page: Int)
     case movieDetail(id: Int)
     
     var path: String {
-        switch self {
-        case .movies(category: let endpoint): return endpoint
-        case .movieDetail(let id): return "/movie/\(id)"
+        return switch self {
+        case .genre: "/genre/movie/list"
+        case .discoverMovies(page: let page): "/discover/movie"
+        case .movieDetail(let id):  "/movie/\(id)"
         }
     }
     
+    var queryItems: [URLQueryItem]? {
+        return switch self {
+        case .discoverMovies(page: let page):
+            [
+                URLQueryItem(name: "page",value: "\(page)"),
+                URLQueryItem(name: "include_adult",value: "false"),
+                URLQueryItem(name: "sort_by",value: "popularity.desc"),
+            ]
+        default: nil
+        }
+    }
     var urlRequest: URLRequest? {
-          var components = URLComponents()
-          components.scheme = baseURL.scheme
-          components.host = baseURL.host
-          components.path = baseURL.path + path
-          
-          
-          guard let url = components.url else { return nil }
-          
-          var request = URLRequest(url: url)
-          request.httpMethod = method.rawValue
-              request.setValue(
-                  "Bearer \(Configuration.apiKey)",
-                  forHTTPHeaderField: "Authorization"
-              )
-          
-          return request
-      }
+        var components = URLComponents()
+        components.scheme = baseURL.scheme
+        components.host = baseURL.host
+        components.path = baseURL.path + path
+        components.queryItems = queryItems
+
+        
+        
+        guard let url = components.url else { return nil }
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = method.rawValue
+        request.setValue(
+            "Bearer \(Configuration.apiKey)",
+            forHTTPHeaderField: "Authorization"
+        )
+        
+        return request
+    }
 }

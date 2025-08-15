@@ -8,6 +8,6 @@
 import Foundation
 
 protocol MovieLocalDataSourceProtocol {
-    func getMovies(category: MovieCategory) async throws -> [Movie]?
-    func saveMovies(_ movies: [Movie], category: MovieCategory) async throws
+    func getMovies() async throws -> [Movie]?
+    func saveMovies(_ movies: [Movie]) async throws
 }

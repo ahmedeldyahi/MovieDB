@@ -73,3 +73,8 @@ struct Genre: Decodable,Identifiable, Hashable {
     let id: Int?
     let name: String?
 }
+
+
+struct GenreResponse: Decodable {
+    let genres: [Genre]
+}

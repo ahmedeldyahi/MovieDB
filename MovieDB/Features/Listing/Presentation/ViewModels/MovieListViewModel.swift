@@ -22,7 +22,7 @@ final class MovieListViewModel: ObservableObject {
     func loadMovies() async {
         state = .loading
         do {
-            let movies = try await fetchMoviesUseCase.execute()
+            let movies = try await fetchMoviesUseCase.execute(page: 1)
             state = .success(movies)
         } catch {
             var message = ""

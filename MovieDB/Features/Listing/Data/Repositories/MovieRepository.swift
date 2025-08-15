@@ -16,20 +16,28 @@ final class MovieRepository: MovieRepositoryProtocol {
         self.localDataSource = local
     }
     
-    func fetchMovies(category: MovieCategory) async throws -> [Movie] {
-        if let cachedMovies = try? await localDataSource.getMovies(category: category), !cachedMovies.isEmpty {
+    
+    func fetchGenres() async throws -> [Genre] {
+      let genresDTO =   try await remoteDataSource.fetchGenres()
+        return genresDTO.genres
+        
+    }
+    
+    
+    func discoverMovies(page: Int) async throws -> [Movie] {
+        if let cachedMovies = try? await localDataSource.getMovies(), !cachedMovies.isEmpty {
             return cachedMovies
         }
         
         do {
-            let moviesDTO = try await remoteDataSource.fetchMovies(category: category)
+            let moviesDTO = try await remoteDataSource.discoverMovies(page: page)
             let movies = moviesDTO.results ?? []
             
             if movies.isEmpty {
                 return [] // Avoids breaking the UI
             }
             
-            try await localDataSource.saveMovies(movies, category: category)
+            try await localDataSource.saveMovies(movies)
             
             return movies
         } catch {

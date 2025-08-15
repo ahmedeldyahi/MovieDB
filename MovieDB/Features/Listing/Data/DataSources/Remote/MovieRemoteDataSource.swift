@@ -14,8 +14,13 @@ final class MovieRemoteDataSource: MovieRemoteDataSourceProtocol {
         self.networkService = networkService
     }
     
-    func fetchMovies(category: MovieCategory) async throws -> MoviesDBRoot<[Movie]> {
-        let endpoint = APIEndpoint.movies(category: category.endpoint)
+    
+    func fetchGenres() async throws -> GenreResponse {
+        try await networkService.fetch(endpoint: APIEndpoint.genre)
+    }
+    
+    func discoverMovies(page: Int) async throws -> MoviesDBRoot<[Movie]> {
+        let endpoint = APIEndpoint.discoverMovies(page: page)
         return try await networkService.fetch(endpoint: endpoint)
     }
     

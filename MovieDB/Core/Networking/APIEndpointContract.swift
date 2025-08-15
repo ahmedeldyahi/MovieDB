@@ -10,6 +10,7 @@ protocol APIEndpointContract {
     var method: HTTPMethod { get }
     var path: String { get }
     var urlRequest: URLRequest? { get }
+    var queryItems: [URLQueryItem]? { get }
 }
 
 

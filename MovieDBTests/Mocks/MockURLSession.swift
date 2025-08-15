@@ -113,7 +113,7 @@ final class MockMovieRemoteDataSource: MovieRemoteDataSourceProtocol {
     var shouldThrowError = false
     var errorToThrow: Error = AppError.unknown(message: "Mock error")
 
-    func fetchMovies(category: MovieCategory) async throws -> MoviesDBRoot<[Movie]> {
+    func discover(page: MovieCategory) async throws -> MoviesDBRoot<[Movie]> {
         if shouldThrowError {
             throw errorToThrow
         }
