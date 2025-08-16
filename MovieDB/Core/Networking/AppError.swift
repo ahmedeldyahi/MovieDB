@@ -17,6 +17,7 @@ enum AppError: Error {
     case clientError(statusCode: Int)
     case emptyData
     case unknown(statusCode: Int? = nil, message: String = "An unknown error occurred.")
+    case invalidImageData
     
 
     var errorDescription: String {
@@ -39,6 +40,8 @@ enum AppError: Error {
             return "No data available."
         case .unknown(_, let message):
             return message
+        case .invalidImageData:
+            return "Inavalid Image ."
         }
     }
     

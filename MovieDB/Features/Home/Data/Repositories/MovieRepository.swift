@@ -6,9 +6,6 @@
 //
 
 import Foundation
-enum MovieRepositoryError: Error {
-    case noCachedData
-}
 
 final class MovieRepository: MovieRepositoryProtocol {
     private let remoteDataSource: MovieRemoteDataSourceProtocol
@@ -56,7 +53,7 @@ final class MovieRepository: MovieRepositoryProtocol {
                     totalResults: movies.count
                 )
             } else {
-                throw MovieRepositoryError.noCachedData
+                throw AppError.emptyData
             }
         }
     }

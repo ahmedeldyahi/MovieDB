@@ -57,9 +57,3 @@ final class SwiftDataMovieCache: MovieCacheProtocol {
     }
 }
 
-// MARK: - Error Handling
-enum CacheError: Error {
-    case unexpectedError
-    case invalidData
-    case storageFull
-}
