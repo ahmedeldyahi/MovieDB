@@ -10,7 +10,7 @@ enum ViewState<T: Equatable>: Equatable {
 //    case empty
     case loading
     case success(T)
-    case error(ErrorInfo)
+    case error(String)
     
 }
 

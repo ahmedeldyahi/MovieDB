@@ -8,45 +8,39 @@
 import SwiftUI
 
 struct ErrorView: View {
-    let errorInfo: ErrorInfo
-    let retryAction: (() -> Void)?
+    let title: String
+    private(set) var imageName: String = "film"
+    private(set) var buttonAction: String = "Try Again"
+    private(set) var action: (() -> Void)? = nil
     
+    init(title: String,
+         imageName: String = "film",
+         buttonAction: String = "Try Again",
+         action: ( () -> Void)? = nil) {
+        self.title = title
+        self.imageName = imageName
+        self.buttonAction = buttonAction
+        self.action = action
+    }
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: errorInfo.iconName)
-                .symbolRenderingMode(.multicolor)
-                .font(.system(size: 48))
+        VStack(spacing: 12) {
+            Image(systemName: imageName)
+                .font(.system(size: 40))
+                .foregroundColor(.secondary)
                 .accessibilityHidden(true)
             
-            VStack(spacing: 8) {
-                Text(errorInfo.message)
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
-                
-            }
+            Text(title)
+                .font(.title2)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
             
-            if errorInfo.retryable {
-                Button(action: {
-                    retryAction?()
-                }) {
-                    Label("Try Again", systemImage: "arrow.clockwise")
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.regular)
+            if let retryAction = action {
+                Button(buttonAction, action: retryAction)
+                    .buttonStyle(.borderedProminent)
+                
             }
         }
         .padding()
-        .frame(maxWidth: 400)
-        .background(.thinMaterial)
-        .cornerRadius(16)
-        .padding()
         .accessibilityElement(children: .combine)
-    }
-}
-
-
-#Preview {
-    ErrorView(errorInfo: .init(message: AppError.offline.errorDescription)) {
-        
     }
 }

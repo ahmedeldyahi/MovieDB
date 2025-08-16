@@ -25,9 +25,8 @@ final class MovieDetailViewModel: ObservableObject {
                 let detailedMovie = try await fetchDetailsUseCase.execute(movieId: movie.id)
                 state = .success(detailedMovie)
             } catch {
-                state = .error(.init(
-                    message: (error as? AppError)?.errorDescription ?? error.localizedDescription
-                ))
+                state = .error((error as? AppError)?.errorDescription ?? error.localizedDescription )
+
             }
         }
     }
