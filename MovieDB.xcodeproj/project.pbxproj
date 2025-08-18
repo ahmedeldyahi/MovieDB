@@ -28,7 +28,6 @@
 		8B6B93B22D5FA17F000B3F9B /* MovieDetailViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6B93B12D5FA17F000B3F9B /* MovieDetailViewModelTests.swift */; };
 		8B6B93B42D5FA65E000B3F9B /* FetchMovieDetailsUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6B93B32D5FA65E000B3F9B /* FetchMovieDetailsUseCaseTests.swift */; };
 		8B6FEBE22D5CC4D90010CA50 /* ViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6FEBE12D5CC4D90010CA50 /* ViewState.swift */; };
-		8B6FEBE72D5CE12D0010CA50 /* MovieCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6FEBE62D5CE12D0010CA50 /* MovieCategory.swift */; };
 		8B6FEBEA2D5CE1550010CA50 /* MovieRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6FEBE92D5CE1550010CA50 /* MovieRepositoryProtocol.swift */; };
 		8B6FEBED2D5CE1930010CA50 /* FetchMoviesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6FEBEC2D5CE1930010CA50 /* FetchMoviesUseCase.swift */; };
 		8B6FEBF12D5CE1C40010CA50 /* MovieRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6FEBF02D5CE1C40010CA50 /* MovieRepository.swift */; };
@@ -46,6 +45,7 @@
 		8BA1BB852E4ED1BD007A8985 /* CachedMovie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA1BB842E4ED1BD007A8985 /* CachedMovie.swift */; };
 		8BA1BB872E4FEBA7007A8985 /* GenreChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA1BB862E4FEBA7007A8985 /* GenreChip.swift */; };
 		8BA1BB892E4FEE22007A8985 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA1BB882E4FEE22007A8985 /* HomeViewModel.swift */; };
+		8BA65F0E2E52CD680038ECC7 /* FetchMovieDetailsUseCaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA65F0D2E52CD680038ECC7 /* FetchMovieDetailsUseCaseProtocol.swift */; };
 		8BCF853A2E52C4B600C888AE /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCF85392E52C4B600C888AE /* HomeViewModelTests.swift */; };
 		8BCF853C2E52C51B00C888AE /* MockFetchGenresUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCF853B2E52C51B00C888AE /* MockFetchGenresUseCase.swift */; };
 		8BD63FD12E52A8670098C792 /* MovieDetailSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD63FD02E52A8670098C792 /* MovieDetailSuccessView.swift */; };
@@ -101,7 +101,6 @@
 		8B6B93B12D5FA17F000B3F9B /* MovieDetailViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailViewModelTests.swift; sourceTree = "<group>"; };
 		8B6B93B32D5FA65E000B3F9B /* FetchMovieDetailsUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FetchMovieDetailsUseCaseTests.swift; sourceTree = "<group>"; };
 		8B6FEBE12D5CC4D90010CA50 /* ViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewState.swift; sourceTree = "<group>"; };
-		8B6FEBE62D5CE12D0010CA50 /* MovieCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieCategory.swift; sourceTree = "<group>"; };
 		8B6FEBE92D5CE1550010CA50 /* MovieRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRepositoryProtocol.swift; sourceTree = "<group>"; };
 		8B6FEBEC2D5CE1930010CA50 /* FetchMoviesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FetchMoviesUseCase.swift; sourceTree = "<group>"; };
 		8B6FEBF02D5CE1C40010CA50 /* MovieRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRepository.swift; sourceTree = "<group>"; };
@@ -119,6 +118,7 @@
 		8BA1BB842E4ED1BD007A8985 /* CachedMovie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedMovie.swift; sourceTree = "<group>"; };
 		8BA1BB862E4FEBA7007A8985 /* GenreChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreChip.swift; sourceTree = "<group>"; };
 		8BA1BB882E4FEE22007A8985 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		8BA65F0D2E52CD680038ECC7 /* FetchMovieDetailsUseCaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FetchMovieDetailsUseCaseProtocol.swift; sourceTree = "<group>"; };
 		8BCF85392E52C4B600C888AE /* HomeViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelTests.swift; sourceTree = "<group>"; };
 		8BCF853B2E52C51B00C888AE /* MockFetchGenresUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockFetchGenresUseCase.swift; sourceTree = "<group>"; };
 		8BD63FD02E52A8670098C792 /* MovieDetailSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailSuccessView.swift; sourceTree = "<group>"; };
@@ -164,9 +164,8 @@
 		8B3A0BBF2D5E648500626726 /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				8BA1BB8C2E5005F6007A8985 /* Presentation */,
-				8B6FEBEE2D5CE1AD0010CA50 /* Data */,
-				8B6FEBE32D5CE0E60010CA50 /* Domain */,
+				8BA1BB8B2E5005E7007A8985 /* ViewModels */,
+				8BA1BB8A2E5005CB007A8985 /* Views */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -185,27 +184,10 @@
 		8B6B936B2D5EB40A000B3F9B /* Details */ = {
 			isa = PBXGroup;
 			children = (
-				8B6B936E2D5EB438000B3F9B /* Domain */,
-				8B6B936F2D5EB446000B3F9B /* Presentation */,
-			);
-			path = Details;
-			sourceTree = "<group>";
-		};
-		8B6B936E2D5EB438000B3F9B /* Domain */ = {
-			isa = PBXGroup;
-			children = (
-				8B6B93812D5F63A3000B3F9B /* UseCases */,
-			);
-			path = Domain;
-			sourceTree = "<group>";
-		};
-		8B6B936F2D5EB446000B3F9B /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
 				8B6B93712D5EB46B000B3F9B /* ViewModels */,
 				8B6B93702D5EB467000B3F9B /* Views */,
 			);
-			path = Presentation;
+			path = Details;
 			sourceTree = "<group>";
 		};
 		8B6B93702D5EB467000B3F9B /* Views */ = {
@@ -235,14 +217,6 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
-		8B6B93812D5F63A3000B3F9B /* UseCases */ = {
-			isa = PBXGroup;
-			children = (
-				8B6B93822D5F63AC000B3F9B /* FetchMovieDetailsUseCase.swift */,
-			);
-			path = UseCases;
-			sourceTree = "<group>";
-		};
 		8B6B938F2D5F6ED2000B3F9B /* MovieDBTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -263,13 +237,13 @@
 			path = Core;
 			sourceTree = "<group>";
 		};
-		8B6B93982D5F6EEE000B3F9B /* Features */ = {
+		8B6B93982D5F6EEE000B3F9B /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
 				8B3A0BBF2D5E648500626726 /* Home */,
 				8B6B936B2D5EB40A000B3F9B /* Details */,
 			);
-			path = Features;
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 		8B6B93992D5F6F54000B3F9B /* Mocks */ = {
@@ -311,17 +285,6 @@
 			path = Details;
 			sourceTree = "<group>";
 		};
-		8B6FEBE32D5CE0E60010CA50 /* Domain */ = {
-			isa = PBXGroup;
-			children = (
-				8B6FEBE42D5CE1020010CA50 /* Entities */,
-				8B6FEBE52D5CE1240010CA50 /* Enums */,
-				8B6FEBE82D5CE1470010CA50 /* Repositories */,
-				8B6FEBEB2D5CE16B0010CA50 /* UseCases */,
-			);
-			path = Domain;
-			sourceTree = "<group>";
-		};
 		8B6FEBE42D5CE1020010CA50 /* Entities */ = {
 			isa = PBXGroup;
 			children = (
@@ -329,14 +292,6 @@
 				8BD63FD22E52A9970098C792 /* InfoItem.swift */,
 			);
 			path = Entities;
-			sourceTree = "<group>";
-		};
-		8B6FEBE52D5CE1240010CA50 /* Enums */ = {
-			isa = PBXGroup;
-			children = (
-				8B6FEBE62D5CE12D0010CA50 /* MovieCategory.swift */,
-			);
-			path = Enums;
 			sourceTree = "<group>";
 		};
 		8B6FEBE82D5CE1470010CA50 /* Repositories */ = {
@@ -350,6 +305,7 @@
 		8B6FEBEB2D5CE16B0010CA50 /* UseCases */ = {
 			isa = PBXGroup;
 			children = (
+				8BA65F0C2E52CD570038ECC7 /* FetchMovieDetails */,
 				8BA1BB7E2E4EB44C007A8985 /* FetchGenres */,
 				8BA1BB7D2E4EB440007A8985 /* FetchMovies */,
 			);
@@ -410,13 +366,13 @@
 			path = Cache;
 			sourceTree = "<group>";
 		};
-		8B6FEC072D5DF33E0010CA50 /* SwiftDataCaching */ = {
+		8B6FEC072D5DF33E0010CA50 /* Persistence */ = {
 			isa = PBXGroup;
 			children = (
 				8BA1BB842E4ED1BD007A8985 /* CachedMovie.swift */,
 				8B6FEC082D5DF3510010CA50 /* SwiftDataMovieCache.swift */,
 			);
-			path = SwiftDataCaching;
+			path = Persistence;
 			sourceTree = "<group>";
 		};
 		8BA1BB7D2E4EB440007A8985 /* FetchMovies */ = {
@@ -454,13 +410,23 @@
 			path = ViewModels;
 			sourceTree = "<group>";
 		};
-		8BA1BB8C2E5005F6007A8985 /* Presentation */ = {
+		8BA65F0B2E52CCC00038ECC7 /* Domain */ = {
 			isa = PBXGroup;
 			children = (
-				8BA1BB8B2E5005E7007A8985 /* ViewModels */,
-				8BA1BB8A2E5005CB007A8985 /* Views */,
+				8B6FEBE42D5CE1020010CA50 /* Entities */,
+				8B6FEBE82D5CE1470010CA50 /* Repositories */,
+				8B6FEBEB2D5CE16B0010CA50 /* UseCases */,
 			);
-			path = Presentation;
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		8BA65F0C2E52CD570038ECC7 /* FetchMovieDetails */ = {
+			isa = PBXGroup;
+			children = (
+				8BA65F0D2E52CD680038ECC7 /* FetchMovieDetailsUseCaseProtocol.swift */,
+				8B6B93822D5F63AC000B3F9B /* FetchMovieDetailsUseCase.swift */,
+			);
+			path = FetchMovieDetails;
 			sourceTree = "<group>";
 		};
 		8BD63FDA2E52AAF60098C792 /* DTOs */ = {
@@ -473,7 +439,7 @@
 			path = DTOs;
 			sourceTree = "<group>";
 		};
-		8BDBA3202D5BEEB9004BF771 /* Utilities */ = {
+		8BDBA3202D5BEEB9004BF771 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
 				8BD63FDD2E52AD8F0098C792 /* TextStyle.swift */,
@@ -482,7 +448,7 @@
 				8BDBA3212D5BEED0004BF771 /* ErrorManager.swift */,
 				8B6FEBE12D5CC4D90010CA50 /* ViewState.swift */,
 			);
-			path = Utilities;
+			path = Utils;
 			sourceTree = "<group>";
 		};
 		8BF498832D5B607C008CB955 = {
@@ -506,7 +472,9 @@
 		8BF4988E2D5B607C008CB955 /* MovieDB */ = {
 			isa = PBXGroup;
 			children = (
-				8B6B93982D5F6EEE000B3F9B /* Features */,
+				8B6FEBEE2D5CE1AD0010CA50 /* Data */,
+				8BA65F0B2E52CCC00038ECC7 /* Domain */,
+				8B6B93982D5F6EEE000B3F9B /* Presentation */,
 				8BF498A12D5B6216008CB955 /* Core */,
 				8BF4988F2D5B607C008CB955 /* MovieDBApp.swift */,
 				8BF498932D5B607E008CB955 /* Assets.xcassets */,
@@ -528,25 +496,25 @@
 			isa = PBXGroup;
 			children = (
 				8B6B93682D5EB2CF000B3F9B /* Components */,
-				8BF498AA2D5B62F2008CB955 /* Configuration.swift */,
-				8BF498A22D5B622E008CB955 /* Networking */,
-				8B6FEC072D5DF33E0010CA50 /* SwiftDataCaching */,
-				8BDBA3202D5BEEB9004BF771 /* Utilities */,
+				8BF498A22D5B622E008CB955 /* Network */,
+				8B6FEC072D5DF33E0010CA50 /* Persistence */,
+				8BDBA3202D5BEEB9004BF771 /* Utils */,
 				8B6FEC022D5CE3790010CA50 /* DependencyContainer.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
 		};
-		8BF498A22D5B622E008CB955 /* Networking */ = {
+		8BF498A22D5B622E008CB955 /* Network */ = {
 			isa = PBXGroup;
 			children = (
+				8BF498AA2D5B62F2008CB955 /* Configuration.swift */,
 				8BF498A42D5B626D008CB955 /* NetworkManager.swift */,
 				8BF498A62D5B629D008CB955 /* NetworkService.swift */,
 				8BF498A82D5B62CB008CB955 /* APIEndpoint.swift */,
 				8B965AF02D5BDE9200517167 /* APIEndpointContract.swift */,
 				8BF498AC2D5B632F008CB955 /* AppError.swift */,
 			);
-			path = Networking;
+			path = Network;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -690,6 +658,7 @@
 				8BF498A92D5B62CB008CB955 /* APIEndpoint.swift in Sources */,
 				8BDBA3242D5BFA2D004BF771 /* MovieCardView.swift in Sources */,
 				8B6FEBF42D5CE1E50010CA50 /* MovieRemoteDataSourceProtocol.swift in Sources */,
+				8BA65F0E2E52CD680038ECC7 /* FetchMovieDetailsUseCaseProtocol.swift in Sources */,
 				8BD63FD32E52A9970098C792 /* InfoItem.swift in Sources */,
 				8BDBA3282D5C1443004BF771 /* Movie.swift in Sources */,
 				8B6FEC092D5DF3510010CA50 /* SwiftDataMovieCache.swift in Sources */,
@@ -699,7 +668,6 @@
 				8BA1BB872E4FEBA7007A8985 /* GenreChip.swift in Sources */,
 				8B6B93872D5F6469000B3F9B /* AppCoordinator.swift in Sources */,
 				8BA1BB802E4EB474007A8985 /* FetchGenresUseCase.swift in Sources */,
-				8B6FEBE72D5CE12D0010CA50 /* MovieCategory.swift in Sources */,
 				8B6FEBEA2D5CE1550010CA50 /* MovieRepositoryProtocol.swift in Sources */,
 				8B6FEBFC2D5CE28E0010CA50 /* MovieLocalDataSource.swift in Sources */,
 				8BD63FD12E52A8670098C792 /* MovieDetailSuccessView.swift in Sources */,
