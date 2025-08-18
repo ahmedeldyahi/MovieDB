@@ -6,7 +6,7 @@
 [![iOS](https://img.shields.io/badge/iOS-16%2B-blue)](https://developer.apple.com/ios/)
 
 ## 🚀 Features  
-- ✅ **Movie Listings**: Now Playing, Popular, Upcoming  
+- ✅ **Movie Listings** 
 - ✅ **Detailed Movie Info**: Posters, Ratings, Runtime, Budget/Revenue  
 - ✅ **Offline Support**: Smart Caching with SwiftData  
 - ✅ **Error Handling**: Retry UI, Network Error Handling  
@@ -40,32 +40,39 @@ enum Configuration {
     •    Shared modules like Networking, SwiftData Caching
 
 **🔹 Feature-Based Structure**
-```bash  
+```bash
 MovieDB  
-├── Features  
-│   ├── Listing  
-│   │   ├── Data  
-│   │   │   ├── DataSources  
-│   │   │   ├── Repositories  
-│   │   │   ├── SwiftDataCache  
-│   │   ├── Domain  
-│   │   │   ├── Entities  
-│   │   │   ├── Enums  
-│   │   │   ├── Repositories  
-│   │   │   ├── UseCases  
-│   │   ├── Presentation  
-│   │       ├── ViewModels  
-│   │       ├── Views  
+├── App  
+│   ├── MovieDBApp.swift  
+│   └── AppCoordinator.swift  
+├── Data  
+│   ├── DTOs  
+│   ├── DataSources  
+│   ├── Repositories  
+│   └── Cache  
+├── Domain  
+│   ├── Entities  
+│   ├── Repositories  
+│   └── UseCases  
+├── Presentation  
+│   ├── Home  
+│   │   ├── Views  
+│   │   └── ViewModels  
 │   ├── Details  
-│   │   ├── Domain  
-│   │   │   ├── UseCases  
-│   │   ├── Presentation  
-│   │       ├── ViewModels  
-│   │       ├── Views  
+│   │   ├── Views  
+│   │   └── ViewModels  
+│   └── Shared  
+│       ├── Components  
+│       └── Modifiers  
 ├── Core  
-│   ├── Networking  
-│   ├── SwiftDataCaching  
-└── MovieDBApp  
+│   ├── Components  
+│   ├── Network  
+│   ├── Persistence  
+│   └── Utils  
+└── Tests  
+    ├── Unit  
+    ├── UI  
+    └── Mocks  
 ```
 
 ## 🔄 Reusability  
