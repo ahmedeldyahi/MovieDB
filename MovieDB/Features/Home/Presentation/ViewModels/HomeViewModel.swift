@@ -58,8 +58,7 @@ final class HomeViewModel: ObservableObject {
             genres = try await fetchGenresUseCase.execute()
         } catch {
             genres = []
-            state = .error((error as? AppError)?.errorDescription ?? error.localizedDescription )
-            return
+//            state = .error((error as? AppError)?.errorDescription ?? error.localizedDescription )
         }
         do {
             let moviesPage = try await fetchMoviesUseCase.execute(page: 1)

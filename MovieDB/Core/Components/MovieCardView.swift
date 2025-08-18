@@ -56,8 +56,8 @@ struct MovieCardView: View {
                 .lineLimit(1)
             HStack {
                 Text(movie.releaseYear)
+                    .subtitleStyle()
                 Spacer()
-                    .font(.subheadline)
                 ratingBadge
             }
         }

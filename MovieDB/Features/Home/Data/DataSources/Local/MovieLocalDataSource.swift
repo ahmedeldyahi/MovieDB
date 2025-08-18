@@ -22,4 +22,12 @@ final class MovieLocalDataSource: MovieLocalDataSourceProtocol {
     func saveMovies(_ movies: [Movie]) async throws {
         try await cache.saveMovies(movies)
     }
+    
+    func getMovie(id: Int) async throws -> Movie? {
+        try await cache.getMovie(id: Int64(id), expirationInterval: expirationInterval)
+    }
+    
+    func saveMovie(_ movie: Movie) async throws {
+        try await cache.saveMovie(movie)
+    }
 }

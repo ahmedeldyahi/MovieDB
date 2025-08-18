@@ -59,6 +59,16 @@ final class MovieRepository: MovieRepositoryProtocol {
     }
     
     func fetchMovieDetails(movieId: Int) async throws -> Movie {
-        try await remoteDataSource.fetchMovieDetails(movieId: movieId)
+        if networkMonitor.isConnected {
+            let movie = try await remoteDataSource.fetchMovieDetails(movieId: movieId)
+            try await localDataSource.saveMovie(movie)
+            return movie
+        } else {
+            if let cachedMovie = try? await localDataSource.getMovie(id: movieId) {
+                return cachedMovie
+            } else {
+                throw AppError.emptyData
+            }
+        }
     }
 }

@@ -55,5 +55,45 @@ final class SwiftDataMovieCache: MovieCacheProtocol {
             print("Failed to delete movies: \(error)")
         }
     }
+
+
+    // MARK: - Fetch Single Movie
+    func getMovie(id: Int64, expirationInterval: TimeInterval) async throws -> Movie? {
+        let fetchDate = Date().addingTimeInterval(-expirationInterval)
+        do {
+            let context = try ModelContext(.init(for: CachedMovie.self))
+            let fetchDescriptor = FetchDescriptor<CachedMovie>(
+                predicate: #Predicate<CachedMovie> { $0.id == id && $0.lastUpdatedDate >= fetchDate }
+            )
+            let movies = try context.fetch(fetchDescriptor)
+            return movies.first?.toDomainModel()
+        } catch {
+            print("Failed to fetch movie with id \(id): \(error)")
+            return nil
+        }
+    }
+
+    // MARK: - Save Single Movie
+    func saveMovie(_ movie: Movie) async throws {
+        do {
+            let context = try ModelContext(.init(for: CachedMovie.self))
+            // Try to fetch existing cached movie by id
+            let id: Int64 = Int64(movie.id)
+            let fetchDescriptor = FetchDescriptor<CachedMovie>(
+                predicate: #Predicate<CachedMovie> { $0.id ==  id }
+            )
+            let results = try context.fetch(fetchDescriptor)
+            if let cachedMovie = results.first {
+                cachedMovie.update(with: movie)
+            } else {
+                let newCachedMovie = CachedMovie()
+                newCachedMovie.update(with: movie)
+                context.insert(newCachedMovie)
+            }
+            try context.save()
+        } catch {
+            print("Failed to save movie with id \(movie.id): \(error)")
+        }
+    }
 }
 
