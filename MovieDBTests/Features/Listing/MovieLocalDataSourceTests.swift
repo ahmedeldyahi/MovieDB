@@ -26,14 +26,15 @@ final class MovieLocalDataSourceTests: XCTestCase {
 
     func testGetMovies_whenCacheHasMovies_shouldReturnMovies() async throws {
         // Given
-        mockCache.storedMovies = CachedMovie
+        mockCache.storedMovies = [Movie.mock]
+        let expectedTitle = "The Great Adventure"
 
         // When
-        let result = try await localDataSource.getMovies(category: .popular)
+        let result = try await localDataSource.getMovies()
 
         // Then
         XCTAssertEqual(result?.count, 1)
-        XCTAssertEqual(result?.first?.title, "Cached Movie")
+        XCTAssertEqual(result?.first?.title, expectedTitle)
     }
 
     func testGetMovies_whenCacheIsEmpty_shouldReturnNil() async throws {
@@ -41,7 +42,7 @@ final class MovieLocalDataSourceTests: XCTestCase {
         mockCache.storedMovies = nil
 
         // When
-        let result = try await localDataSource.getMovies(category: .popular)
+        let result = try await localDataSource.getMovies()
 
         // Then
         XCTAssertNil(result)

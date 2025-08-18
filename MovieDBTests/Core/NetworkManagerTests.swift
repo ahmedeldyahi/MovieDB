@@ -19,7 +19,7 @@ final class NetworkManagerTests: XCTestCase {
     override func setUp() {
         super.setUp()
         mockSession = MockURLSession()
-        mockNetworkMonitor = MockNetworkMonitor()
+        mockNetworkMonitor = MockNetworkMonitor(isConnected: true, status: .connected)
         networkManager = NetworkManager(
             session: mockSession,
             networkMonitor: mockNetworkMonitor
@@ -42,7 +42,12 @@ final class NetworkManagerTests: XCTestCase {
     ) {
         mockSession.testData = data
         mockSession.testResponse = response
-        mockNetworkMonitor.status = networkStatus
+        mockNetworkMonitor = MockNetworkMonitor(isConnected: networkStatus == .connected, status: networkStatus)
+        
+        networkManager = NetworkManager(
+            session: mockSession,
+            networkMonitor: mockNetworkMonitor
+        )
     }
     
     private func validTestModelData() -> Data {

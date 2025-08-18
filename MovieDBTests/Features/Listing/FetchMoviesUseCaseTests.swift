@@ -15,7 +15,7 @@ final class FetchMoviesUseCaseTests: XCTestCase {
     override func setUp() {
         super.setUp()
         mockRepository = MockMovieRepository()
-        useCase = FetchMoviesUseCase(repository: mockRepository, category: .popular)
+        useCase = FetchMoviesUseCase(repository: mockRepository)
     }
 
     override func tearDown() {
@@ -26,15 +26,17 @@ final class FetchMoviesUseCaseTests: XCTestCase {
 
     func testExecute_whenRepositorySucceeds_shouldReturnMovies() async throws {
         // Given
-        let expectedMovies = CachedMovie
+        let expectedTitle = "The Great Adventure"
+
+        let expectedMovies = [Movie.mock]
         mockRepository.fetchMoviesResult = expectedMovies
 
         // When
-        let result = try await useCase.execute()
+        let fetched = try await useCase.execute(page: 1)
 
         // Then
-        XCTAssertEqual(result.count, 1)
-        XCTAssertEqual(result.first?.title, "Cached Movie")
+        XCTAssertEqual(fetched.results?.count, 1)
+        XCTAssertEqual(fetched.results?.first?.title, expectedTitle)
     }
 
     func testExecute_whenRepositoryFails_shouldThrowError() async {
@@ -44,7 +46,7 @@ final class FetchMoviesUseCaseTests: XCTestCase {
         // When & Then
         
         await assertThrowsError(expectedError: .offline) {
-            try await useCase.execute()
+            try await useCase.execute(page: 1)
         }
 
     }

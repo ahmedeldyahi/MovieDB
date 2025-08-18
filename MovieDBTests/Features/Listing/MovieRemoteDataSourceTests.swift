@@ -10,17 +10,17 @@ import XCTest
 
 final class MovieRemoteDataSourceTests: XCTestCase {
     private var mockNetworkService: MockNetworkService!
-    private var remoteDataSource: MovieRemoteDataSource!
+    private var sut: MovieRemoteDataSource!
 
     override func setUp() {
         super.setUp()
         mockNetworkService = MockNetworkService()
-        remoteDataSource = MovieRemoteDataSource(networkService: mockNetworkService)
+        sut = MovieRemoteDataSource(networkService: mockNetworkService)
     }
 
     override func tearDown() {
         mockNetworkService = nil
-        remoteDataSource = nil
+        sut = nil
         super.tearDown()
     }
 
@@ -57,7 +57,7 @@ final class MovieRemoteDataSourceTests: XCTestCase {
         mockNetworkService.fetchResult = expectedMovies
 
         // When
-        let result = try await remoteDataSource.discover(page: .popular)
+        let result = try await sut.discoverMovies(page: 1)
 
         // Then
         XCTAssertEqual(result.results?.count, 1)
@@ -70,22 +70,21 @@ final class MovieRemoteDataSourceTests: XCTestCase {
         
         // When & Then
         await assertThrowsError(expectedError: .offline) {
-            try await remoteDataSource.discover(page: .popular)
+            try await sut.discoverMovies(page: 1)
         }
     }
     
     
     func testFetchMovieDetails_whenAPISucceeds_shouldReturnMovieDetail() async throws {
         // Given
-        
-        
-        mockNetworkService.fetchResult = CachedMovie.first
+        let expectedMovie = Movie(id: 1, title: "Movie A", subtitle: nil, originalTitle: nil, overview: "Overview A", voteAverage: 8.0, posterPath: nil, backdropPath: nil, releaseDate: "2025-01-01", genres: nil, genreIds: [], runtime: nil, budget: nil, revenue: nil, status: nil, homepage: nil, spokenLanguages: [])
+        mockNetworkService.fetchResult = expectedMovie
 
         // When
-        let result = try await remoteDataSource.fetchMovieDetails(movieId: 1)
+        let result = try await sut.fetchMovieDetails(movieId: 1)
 
         // Then
-        XCTAssertEqual(result.title, CachedMovie.first?.title)
+        XCTAssertEqual(result.title, expectedMovie.title)
     }
 
     func testFetchMovieDetails_whenAPIFails_shouldThrowError() async {
@@ -94,7 +93,7 @@ final class MovieRemoteDataSourceTests: XCTestCase {
         
         // When & Then
         await assertThrowsError(expectedError: .offline) {
-            try await remoteDataSource.fetchMovieDetails(movieId: 1)
+            try await sut.fetchMovieDetails(movieId: 1)
         }
     }
 }
