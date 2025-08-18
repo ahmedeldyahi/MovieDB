@@ -11,32 +11,32 @@ import XCTest
 final class MovieRepositoryTests: XCTestCase {
     private var mockRemoteDataSource: MockMovieRemoteDataSource!
     private var mockLocalDataSource: MockMovieLocalDataSource!
-    private var repository: MovieRepository!
+    private var sut: MovieRepository!
     
     override func setUp() {
         super.setUp()
         mockRemoteDataSource = MockMovieRemoteDataSource()
         mockLocalDataSource = MockMovieLocalDataSource()
-        repository = MovieRepository(remote: mockRemoteDataSource, local: mockLocalDataSource)
+        sut = MovieRepository(remote: mockRemoteDataSource, local: mockLocalDataSource)
     }
     
     override func tearDown() {
         mockRemoteDataSource = nil
         mockLocalDataSource = nil
-        repository = nil
+        sut = nil
         super.tearDown()
     }
     
     func testFetchMovies_whenCacheHasMovies_shouldReturnCachedMovies() async throws {
         // Given
-        mockLocalDataSource.storedMovies = CachedMovie
-        
+        mockLocalDataSource.storedMovies = [Movie.mock]
+        sut = MovieRepository(remote: mockRemoteDataSource, local: mockLocalDataSource,networkMonitor: MockNetworkMonitor(isConnected: false, status: .disconnected))        
         // When
-        let result = try await repository.fetchMovies(category: .popular)
+        let result = try await sut.discoverMovies(page: 1)
         
         // Then
-        XCTAssertEqual(result.count, 1)
-        XCTAssertEqual(result.first?.title, "Cached Movie")
+        XCTAssertEqual(result.results?.count, 1)
+        XCTAssertEqual(result.results?.first?.title, Movie.mock.title)
     }
     
     func testFetchMovies_whenCacheIsEmpty_shouldFetchFromRemoteAndCacheIt() async throws {
@@ -47,22 +47,22 @@ final class MovieRepositoryTests: XCTestCase {
         mockLocalDataSource.storedMovies = nil
         
         // When
-        let result = try await repository.fetchMovies(category: .popular)
+        let result = try await sut.discoverMovies(page: 1)
         
         // Then
-        XCTAssertEqual(result.count, 1)
-        XCTAssertEqual(result.first?.title, "Fetched Movie")
+        XCTAssertEqual(result.results?.count, 1)
+        XCTAssertEqual(result.results?.first?.title, "Fetched Movie")
         XCTAssertEqual(mockLocalDataSource.storedMovies?.count, 1)
     }
     
     
     func testFetchMovieDetails_whenAPISucceeds_shouldReturnMovie() async throws {
         // Given
-        let expectedMovie = Movie(id: 1, title: "Test Movie", subtitle: nil, originalTitle: nil, overview: "Test Overview", voteAverage: 8.5, posterPath: nil, backdropPath: nil, releaseDate: "2025-01-01", genres: nil, runtime: 120, budget: nil, revenue: nil, status: "Released")
+        let expectedMovie = Movie(id: 1, title: "Test Movie", subtitle: nil, originalTitle: nil, overview: "Test Overview", voteAverage: 8.5, posterPath: nil, backdropPath: nil, releaseDate: "2025-01-01", genres: nil, genreIds: [], runtime: 120, budget: nil, revenue: nil, status: "Released", homepage: nil, spokenLanguages: nil)
         mockRemoteDataSource.fetchMovieDetailsResult = expectedMovie
         
         // When
-        let result = try await repository.fetchMovieDetails(movieId: 1)
+        let result = try await sut.fetchMovieDetails(movieId: 1)
         
         // Then
         XCTAssertEqual(result.id, 1)
@@ -77,7 +77,7 @@ final class MovieRepositoryTests: XCTestCase {
         
         // When & Then
         await assertThrowsError(expectedError: .offline) {
-            try await repository.fetchMovieDetails(movieId: 1)
+            try await sut.fetchMovieDetails(movieId: 1)
         }
     }
 }

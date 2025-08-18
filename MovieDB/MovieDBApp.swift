@@ -6,14 +6,21 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct MovieDBApp: App {
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            HomeView(
+                viewModel: HomeViewModel(
+                    fetchGenresUseCase: DependencyContainer.shared.makeFetchGenresUseCase(),
+                    fetchMoviesUseCase: DependencyContainer.shared.makeFetchMoviesUseCase()
+                )
+            )
+                .preferredColorScheme(.dark)
                 .globalErrorToast()
-//                .environmentObject(ErrorManager.shared)
         }
+        .modelContainer(for: [CachedMovie.self])
     }
 }

@@ -98,7 +98,7 @@ actor ImageLoader {
         let (data, response) = try await URLSession.shared.data(for: request)
         
         guard let image = UIImage(data: data) else {
-            throw ImageError.invalidImageData
+            throw AppError.invalidImageData
         }
         
         await ImageCache.shared.set(image: image, for: url)
@@ -188,8 +188,4 @@ private extension URL {
             .joined()
             .appending(".png")
     }
-}
-
-enum ImageError: Error {
-    case invalidImageData
 }

@@ -26,7 +26,7 @@ final class FetchMovieDetailsUseCaseTests: XCTestCase {
 
     func testExecute_whenRepositorySucceeds_shouldReturnMovie() async throws {
         // Given
-        let expectedMovie = CachedMovie.first
+        let expectedMovie = Movie.mock
         mockRepository.fetchMovieDetailsResult = expectedMovie
 
         // When
@@ -34,7 +34,7 @@ final class FetchMovieDetailsUseCaseTests: XCTestCase {
 
         // Then
         XCTAssertEqual(result.id, 1)
-        XCTAssertEqual(result.title, CachedMovie.first?.title)
+        XCTAssertEqual(result.title, expectedMovie.title)
     }
 
     func testExecute_whenRepositoryFails_shouldThrowError() async {

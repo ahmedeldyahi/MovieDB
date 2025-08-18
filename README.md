@@ -6,9 +6,9 @@
 [![iOS](https://img.shields.io/badge/iOS-16%2B-blue)](https://developer.apple.com/ios/)
 
 ## 🚀 Features  
-- ✅ **Movie Listings**: Now Playing, Popular, Upcoming  
+- ✅ **Movie Listings** 
 - ✅ **Detailed Movie Info**: Posters, Ratings, Runtime, Budget/Revenue  
-- ✅ **Offline Support**: Smart Caching with Core Data  
+- ✅ **Offline Support**: Smart Caching with SwiftData  
 - ✅ **Error Handling**: Retry UI, Network Error Handling  
 - ✅ **Modern Stack**: SwiftUI, MVVM, Async/Await, Combine   
 
@@ -33,39 +33,46 @@ enum Configuration {
 ## Architecture
 - MovieDB follows a feature-based modular architecture aligned with Domain-Driven Design (DDD) principles. Each feature is structured into three main layers:
 - **📂 Features**
-	•	Listing (Movie List Screen)
-	•	Details (Movie Details Screen)
+    •    Listing (Movie List Screen)
+    •    Details (Movie Details Screen)
 
 - **📂 Core**
-	•	Shared modules like Networking, Caching
+    •    Shared modules like Networking, SwiftData Caching
 
 **🔹 Feature-Based Structure**
-```bash  
+```bash
 MovieDB  
-├── Features  
-│   ├── Listing  
-│   │   ├── Data  
-│   │   │   ├── DataSources  
-│   │   │   ├── Repositories  
-│   │   │   ├── Cache  
-│   │   ├── Domain  
-│   │   │   ├── Entities  
-│   │   │   ├── Enums  
-│   │   │   ├── Repositories  
-│   │   │   ├── UseCases  
-│   │   ├── Presentation  
-│   │       ├── ViewModels  
-│   │       ├── Views  
+├── App  
+│   ├── MovieDBApp.swift  
+│   └── AppCoordinator.swift  
+├── Data  
+│   ├── DTOs  
+│   ├── DataSources  
+│   ├── Repositories  
+│   └── Cache  
+├── Domain  
+│   ├── Entities  
+│   ├── Repositories  
+│   └── UseCases  
+├── Presentation  
+│   ├── Home  
+│   │   ├── Views  
+│   │   └── ViewModels  
 │   ├── Details  
-│   │   ├── Domain  
-│   │   │   ├── UseCases  
-│   │   ├── Presentation  
-│   │       ├── ViewModels  
-│   │       ├── Views  
+│   │   ├── Views  
+│   │   └── ViewModels  
+│   └── Shared  
+│       ├── Components  
+│       └── Modifiers  
 ├── Core  
-│   ├── Networking  
-│   ├── Caching  
-└── MovieDBApp  
+│   ├── Components  
+│   ├── Network  
+│   ├── Persistence  
+│   └── Utils  
+└── Tests  
+    ├── Unit  
+    ├── UI  
+    └── Mocks  
 ```
 
 ## 🔄 Reusability  
@@ -75,7 +82,7 @@ MovieDB
    - Each feature contains its own `Domain`, `Data`, and `Presentation` layers.  
 
 2. **Shared Core Modules**  
-   - `Networking` and `Caching` in `Core` are reusable across multiple features.  
+   - `Networking` and `SwiftDataCaching` in `Core` are reusable across multiple features.  
 
 3. **Encapsulated Data Flow**  
    - Repositories act as intermediaries, making it easy to swap local/remote sources.  
@@ -90,10 +97,21 @@ protocol NetworkService {
   func fetch<T: Decodable>(endpoint: APIEndpoint) async throws -> T  
 }  
 
-// Cached Image  
+// Cached Image with AsyncImage and SwiftData Cache Usage
 CachedAsyncImage(url: movie.posterURL) {  
   Image("placeholder").resizable()  
 }  
+
+// SwiftData Movie Cache Usage
+final class SwiftDataMovieCache {
+  func save(_ movie: Movie) async throws {
+    // save movie to SwiftData cache
+  }
+
+  func fetch(id: Int) async throws -> Movie? {
+    // fetch movie from SwiftData cache
+  }
+}
 
 // ViewModel  
 @MainActor  
@@ -102,5 +120,5 @@ final class MovieListViewModel: ObservableObject {
 }  
 ```
 ## Testing
-- Unit Tests: Network, Cache, ViewModel States
+- Unit Tests: Network, SwiftData Cache, ViewModel States
 - Run: ⌘ + U

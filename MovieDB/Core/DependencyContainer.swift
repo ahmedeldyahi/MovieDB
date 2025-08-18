@@ -15,7 +15,7 @@ final class DependencyContainer {
     private lazy var networkService: NetworkService = NetworkManager()
     
     // Cache
-    private lazy var movieCache: MovieCacheProtocol = CoreDataMovieCache.shared
+    private lazy var movieCache: MovieCacheProtocol = SwiftDataMovieCache.shared
     
     // Data Sources
     private lazy var remoteDataSource: MovieRemoteDataSourceProtocol = {
@@ -27,7 +27,7 @@ final class DependencyContainer {
     }()
     
     // Repository
-    private lazy var movieRepository: MovieRepositoryProtocol = {
+    lazy var movieRepository: MovieRepositoryProtocol = {
         MovieRepository(
             remote: remoteDataSource,
             local: localDataSource
@@ -35,10 +35,16 @@ final class DependencyContainer {
     }()
     
     // Use Cases
-    func makeFetchMoviesUseCase(category: MovieCategory) -> FetchMoviesUseCase {
+    
+    func makeFetchGenresUseCase() -> FetchGenresProtocol {
+        FetchGenresUseCase(
+            repository: movieRepository
+        )
+    }
+    
+    func makeFetchMoviesUseCase() -> FetchMoviesUseCase {
         FetchMoviesUseCase(
-            repository: movieRepository,
-            category: category
+            repository: movieRepository
         )
     }
     
