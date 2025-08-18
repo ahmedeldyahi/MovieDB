@@ -90,35 +90,6 @@ MovieDB
 4. **UseCase-Driven Business Logic**  
    - Business rules are inside `UseCases`, making them **testable & reusable** across screens.  
  
-## Key Components
-```swift  
-// Network Layer  
-protocol NetworkService {  
-  func fetch<T: Decodable>(endpoint: APIEndpoint) async throws -> T  
-}  
-
-// Cached Image with AsyncImage and SwiftData Cache Usage
-CachedAsyncImage(url: movie.posterURL) {  
-  Image("placeholder").resizable()  
-}  
-
-// SwiftData Movie Cache Usage
-final class SwiftDataMovieCache {
-  func save(_ movie: Movie) async throws {
-    // save movie to SwiftData cache
-  }
-
-  func fetch(id: Int) async throws -> Movie? {
-    // fetch movie from SwiftData cache
-  }
-}
-
-// ViewModel  
-@MainActor  
-final class MovieListViewModel: ObservableObject {  
-  @Published var state: ViewState<[Movie]> = .idle  
-}  
-```
 ## Testing
 - Unit Tests: Network, SwiftData Cache, ViewModel States
 - Run: ⌘ + U
